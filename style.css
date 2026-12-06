@@ -1,0 +1,46 @@
+/* VOICE: a quiet drafting table — the tiles are the star, the controls are tidy instruments.
+   IDEA: a geometry exercise sheet: black ink arcs on white paper, red construction lines.
+   PICTURE: the live m×n tiling itself, large, at the top.
+   COLOUR and TYPE: paper white, ink black, construction red; Instrument Sans.
+   LAYOUT: canvas left, instrument panel right; stacked below 900px. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f4f2,#141414);--panel:light-dark(#ffffff,#1d1d1d);--ink:light-dark(#151515,#ececec);--mute:light-dark(#6b6b6b,#9a9a9a);--line:light-dark(#dcdcd8,#333);--red:#e0261b;--chip:light-dark(#f0f0ed,#262626)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{padding:20px max(3vw,16px) 8px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px}
+h1{font-size:32px;line-height:1.05;margin:0;font-weight:600;letter-spacing:-.01em}
+header p{margin:0;color:var(--mute);font-size:15px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:20px;padding:12px max(3vw,16px) 32px;align-items:start}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+.stage{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;justify-content:center;align-items:center;min-height:340px}
+#cv{display:block;width:100%;height:auto;max-height:78vh;touch-action:none;cursor:pointer;user-select:none}
+.hint{font-size:13px;color:var(--mute);margin:8px 2px 0}
+aside{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px 16px 16px}
+section{padding:12px 0;border-bottom:1px solid var(--line)}section:last-child{border:0}
+h2{font-size:13px;font-weight:600;margin:0 0 8px;color:var(--mute)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.num{display:flex;align-items:center;gap:4px}
+.num label{font-size:14px;width:44px}
+.num input{width:56px;height:44px;text-align:center;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:16px}
+.btn{min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--chip);cursor:pointer;font-size:14px}
+.btn:hover{border-color:var(--ink)}
+.btn:focus-visible,.pal button:focus-visible,input:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.btn.on{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.btn.big{background:var(--red);color:#fff;border-color:var(--red);font-weight:600;min-height:44px}
+.seg{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.seg .btn{padding:0 4px}
+.pal{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.pal button{aspect-ratio:1;padding:3px;border:2px solid var(--line);border-radius:6px;background:#fff;cursor:pointer}
+.pal button.on{border-color:var(--red)}
+.pal svg{width:100%;height:100%;display:block}
+.pats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.sl{display:grid;grid-template-columns:96px 1fr 44px;align-items:center;gap:8px;font-size:14px;margin:4px 0}
+.sl input[type=range]{accent-color:var(--red);height:32px}
+.sl output{text-align:right;font-variant-numeric:tabular-nums}
+input[type=color]{width:44px;height:32px;border:1px solid var(--line);border-radius:6px;padding:2px;background:none}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px;min-height:36px}
+.chk input{width:18px;height:18px;accent-color:var(--red)}
+#out{display:none;width:100%;height:110px;margin-top:8px;font:12px/1.4 ui-monospace,monospace;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+#toast{font-size:13px;color:var(--red);min-height:18px;margin-top:6px}

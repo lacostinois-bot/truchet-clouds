@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Truchet clouds</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>Truchet clouds</h1><p>Your two tiles on an m × n grid. Click, drag and pick tiles to rearrange, or try a pattern.</p></header>
+<main>
+<div>
+<div class="stage"><svg id="cv" xmlns="http://www.w3.org/2000/svg" aria-label="Tile grid"></svg></div>
+<p class="hint" id="hint"></p>
+</div>
+<aside>
+<section><h2>Grid</h2>
+<div class="row">
+<div class="num"><label for="m">Rows</label><button class="btn" data-d="m,-1" aria-label="Fewer rows">−</button><input id="m" type="number" min="1" max="40"><button class="btn" data-d="m,1" aria-label="More rows">+</button></div>
+<div class="num"><label for="n">Cols</label><button class="btn" data-d="n,-1" aria-label="Fewer columns">−</button><input id="n" type="number" min="1" max="40"><button class="btn" data-d="n,1" aria-label="More columns">+</button></div>
+</div></section>
+<section><h2>Tool</h2>
+<div class="seg" id="tools">
+<button class="btn" data-t="rotate">Rotate</button><button class="btn" data-t="pick">Pick</button><button class="btn" data-t="swap">Swap</button><button class="btn" data-t="flip">Flip</button><button class="btn" data-t="cycle">Cycle</button>
+</div></section>
+<section><h2>Tile (select a piece of the grid and then pick a tile)</h2><div class="pal" id="pal"></div>
+<div class="row" style="margin-top:8px"><button class="btn" id="selall">Select all</button><button class="btn" id="selnone">Clear selection</button><span id="selc" style="font-size:13px;color:var(--mute)"></span></div></section>
+<section><h2>Patterns</h2>
+<button class="btn big" id="rand" style="width:100%">Randomise</button>
+<div class="sl"><label for="p">Clouds vs stripes</label><input id="p" type="range" min="0" max="100"><output id="pv"></output></div>
+<div class="pats" id="pats"></div></section>
+<section><h2>Look</h2>
+<div class="sl"><label for="N">Lines per tile</label><input id="N" type="range" min="2" max="12"><output id="Nv"></output></div>
+<div class="sl"><label for="w">Line weight</label><input id="w" type="range" min="5" max="60"><output id="wv"></output></div>
+<div class="row" style="gap:14px"><label class="chk">Ink <input type="color" id="ink"></label><label class="chk">Paper <input type="color" id="bgc"></label><label class="chk"><input type="checkbox" id="edges"> Tile edges</label></div>
+</section>
+<section><h2>History and export</h2>
+<div class="row"><button class="btn" id="undo">Undo</button><button class="btn" id="redo">Redo</button><button class="btn" id="copy">Copy SVG</button><button class="btn" id="dsvg">Download SVG</button><button class="btn" id="dpng">Download PNG</button></div>
+<textarea id="out" readonly aria-label="SVG code"></textarea><div id="toast" role="status"></div>
+</section>
+</aside>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
